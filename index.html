@@ -3,143 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Phuong · Projects</title>
-  <meta name="description" content="Small tools that do real work: a phone debugger, a video factory, self-running deal pages and code-made video ads.">
+  <title>Phuong — Full-Stack Developer</title>
+  <meta name="description" content="Phuong, full-stack developer. Tools that run on their own: AI pipelines, video factories, browser extensions and the apps around them.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>
-    // Apply the saved theme before paint so there's no flash.
-    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}
-  </script>
-  <script type="module" crossorigin src="./assets/index-CsPV368Q.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dgl4AXsZ.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-CaWjC70V.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DIeVCiwL.css">
 </head>
 <body>
-  <!-- Shared SVG: film-grain filter used by the drawn backgrounds -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <!-- Route layer. Gradients use userSpaceOnUse (coords set in main.js): with the default
+       objectBoundingBox units a straight horizontal/vertical path has a zero-size box and its stroke never paints. -->
+  <svg class="route-canvas" id="routeSvg" aria-hidden="true">
+    <defs>
+      <linearGradient id="routeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+        <stop offset="0%" stop-color="#5fd3e8" />
+        <stop offset="22%" stop-color="#d452a2" />
+        <stop offset="48%" stop-color="#8c3b86" />
+        <stop offset="74%" stop-color="#3f8ef0" />
+        <stop offset="100%" stop-color="#6fd3e8" />
+      </linearGradient>
+      <linearGradient id="prismGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+        <stop offset="0%" stop-color="#4cc3e8" />
+        <stop offset="26%" stop-color="#7a6cf0" />
+        <stop offset="52%" stop-color="#c44fae" />
+        <stop offset="76%" stop-color="#e0467c" />
+        <stop offset="100%" stop-color="#f0483f" />
+      </linearGradient>
+      <filter id="lineGlow" x="-40%" y="-10%" width="180%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="t" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="w" />
+        <feMerge><feMergeNode in="w" /><feMergeNode in="t" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+      <filter id="diamondGlow" x="-120%" y="-120%" width="340%" height="340%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="t" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="w" />
+        <feMerge><feMergeNode in="w" /><feMergeNode in="t" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Each route has three layers: dim base, glowing gradient, thin bright core. -->
+    <g fill="none" stroke="#6a6a6a" stroke-opacity="0.33" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path data-route="trunk" /><path data-route="left" /><path data-route="right" /><path data-route="scroll" /><path data-route="footer" />
+    </g>
+    <g fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" filter="url(#lineGlow)">
+      <path data-route="trunk" data-draw stroke="url(#routeGrad)" />
+      <path data-route="left" data-draw stroke="url(#routeGrad)" />
+      <path data-route="right" data-draw stroke="url(#routeGrad)" />
+      <path data-route="scroll" data-draw stroke="url(#routeGrad)" />
+      <path data-route="footer" data-draw stroke="url(#prismGrad)" />
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round">
+      <path data-route="trunk" data-draw /><path data-route="left" data-draw /><path data-route="right" data-draw /><path data-route="scroll" data-draw /><path data-route="footer" data-draw />
+    </g>
+
+    <g id="heroDiamond" opacity="0.95">
+      <rect width="30" height="30" fill="none" stroke="url(#routeGrad)" stroke-width="1.5" filter="url(#diamondGlow)" opacity="0.85" />
+      <rect width="30" height="30" fill="#030303" stroke="#141414" stroke-width="1.5" />
+    </g>
+    <g id="footerDiamond" opacity="0.45">
+      <rect id="footerDiamondHalo" width="18" height="18" fill="none" stroke="url(#prismGrad)" stroke-width="1.5" filter="url(#diamondGlow)" opacity="0" />
+      <rect width="18" height="18" fill="#030303" stroke="#141414" stroke-width="1.25" />
+    </g>
   </svg>
 
-  <header class="nav" id="nav">
-    <div class="wrap nav-in">
-      <a class="brand" href="#top" aria-label="Home"><span class="mascot mascot-sm" aria-hidden="true"><i></i><i></i></span>Phuong</a>
-      <nav class="links">
-        <a href="#work">Projects</a>
-        <a href="#jobs">What they do</a>
-        <a href="#stack">Stack</a>
-        <a href="#faq">FAQ</a>
+  <div class="page-column" id="pageColumn">
+    <header class="nav" id="top">
+      <a href="#top" class="monogram" aria-label="Phuong, home">P</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#top" class="nav-link active">Home</a>
+        <a href="#projects" class="nav-link">Work</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
-      <div class="nav-cta">
-        <a class="btn btn-soft" href="#contact">Contact</a>
-        <a class="btn btn-dark" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero wrap">
-      <a class="announce reveal" href="#work"><b><span id="projCount">4</span> projects shipped</b> · See the latest <span class="arrow">↗</span></a>
-      <h1 class="hero-title reveal">Hi, I’m <span class="mascot mascot-lg" aria-hidden="true"><i></i><i></i></span> Phuong</h1>
-      <p class="hero-sub reveal">I build small tools that do real work. They debug my phone, make product videos and run deal pages while I sleep.</p>
-      <div class="hero-cta reveal">
-        <a class="btn btn-dark btn-lg" href="#work">See projects</a>
-        <a class="btn btn-soft btn-lg" href="#contact">Get in touch</a>
-      </div>
+    <main>
+      <section class="hero" id="heroSection">
+        <div class="crystal-stage" id="crystalStage">
+          <div class="hero-copy">
+            <div class="hero-name-mask"><h1 class="hero-name" id="heroName">Phuong</h1></div>
+            <p class="hero-subline" id="heroSubline">Full-stack developer building tools that run on their own: AI pipelines, video factories, browser extensions and the apps around them.</p>
+            <a class="hero-cta" id="heroCta" href="#projects">See the work <span aria-hidden="true">↓</span></a>
+          </div>
 
-      <div class="window reveal" id="heroWindow">
-        <aside class="win-side">
-          <div class="win-bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span class="plus">+</span></div>
-          <div class="search">Search projects</div>
-          <ul class="threads" id="threads"></ul>
-          <div class="me"><span class="avatar">PH</span>Phuong</div>
-        </aside>
-        <div class="win-main">
-          <div class="win-head"><span class="badge-dot" id="paneDot"></span><span id="paneName"></span><span class="win-kind" id="paneKind"></span></div>
-          <div class="pane" id="pane"></div>
-          <div class="composer"><span class="plus">+</span><span id="composerText">Ask about this project</span><span class="mic">●</span></div>
+          <div class="crystal-wrap" id="crystalWrap" aria-hidden="true">
+            <div class="crystal-glow"></div>
+            <!-- Faceted crystal shard, drawn in SVG so the page needs no external image. -->
+            <svg class="crystal" viewBox="0 0 290 390">
+              <defs>
+                <linearGradient id="faceA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2026" /><stop offset="1" stop-color="#08090b" /></linearGradient>
+                <linearGradient id="faceB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a44" /><stop offset=".55" stop-color="#11151a" /><stop offset="1" stop-color="#060607" /></linearGradient>
+                <linearGradient id="faceC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15171b" /><stop offset="1" stop-color="#040405" /></linearGradient>
+              </defs>
+              <g stroke="#30343c" stroke-width=".8" stroke-linejoin="round">
+                <polygon points="145,10 95,150 120,185 145,170" fill="url(#faceA)" />
+                <polygon points="145,10 145,170 175,180 195,140" fill="url(#faceB)" />
+                <polygon points="120,185 145,170 175,180 150,235" fill="#0b0c0e" />
+                <polygon points="120,185 40,250 150,235" fill="url(#faceA)" />
+                <polygon points="175,180 250,245 150,235" fill="url(#faceB)" />
+                <polygon points="40,250 150,380 150,235" fill="url(#faceC)" />
+                <polygon points="250,245 150,380 150,235" fill="#0e1216" />
+              </g>
+              <path d="M145 10 L195 140 L175 180 L250 245 L150 380" fill="none" stroke="#5fd3e8" stroke-opacity=".22" stroke-width=".8" />
+            </svg>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Band -->
-    <section class="wrap">
-      <div class="band reveal">
-        <div class="band-copy">
-          <h2>Built to work while I sleep</h2>
-          <p>Every project here runs a real job end to end. It starts as a note in my ideas folder, and once I’ve done the job by hand three times, it becomes a tool.</p>
+      <section class="capabilities" id="capabilities">
+        <div class="section-header">
+          <span class="node-anchor" data-node aria-hidden="true"><span class="node-ring"><span class="node-core"></span></span></span>
+          <div>
+            <h2 class="section-title">Capabilities</h2>
+            <p class="section-subtitle">Things I do</p>
+          </div>
         </div>
-        <div class="band-art" aria-hidden="true"><span class="mascot mascot-xl blink"><i></i><i></i></span></div>
+        <div class="capabilities-grid" id="capabilitiesGrid"></div>
+      </section>
+
+      <section class="projects" id="projects">
+        <div class="section-header">
+          <span class="node-anchor" data-node aria-hidden="true"><span class="node-ring"><span class="node-core"></span></span></span>
+          <div>
+            <h2 class="section-title">Selected Projects</h2>
+            <p class="section-subtitle">Things I built and run</p>
+          </div>
+        </div>
+        <div class="ledger" id="projectsLedger"></div>
+      </section>
+
+      <section class="experience" id="timeline">
+        <div class="section-header">
+          <span class="node-anchor" data-node aria-hidden="true"><span class="node-ring"><span class="node-core"></span></span></span>
+          <div>
+            <h2 class="section-title">Timeline</h2>
+            <p class="section-subtitle">What I shipped, and when</p>
+          </div>
+        </div>
+        <div class="timeline" id="timelineList"></div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="footer-connect-row">
+        <span class="footer-diamond-slot" id="footerDiamondSlot" aria-hidden="true"></span>
+        <a class="footer-connect-label" id="footerConnectLabel" data-email>Let’s Connect</a>
       </div>
-    </section>
-
-    <!-- Grid -->
-    <section class="wrap section" id="work">
-      <h2 class="h2 center reveal">Everything I’ve shipped</h2>
-      <p class="lede center reveal">Four projects, one workspace. Each one has its own folder, its own stack and a job it does on its own.</p>
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <!-- Jobs -->
-    <section class="wrap section jobs" id="jobs">
-      <div class="jobs-copy">
-        <h2 class="h2 reveal">Give each project a job</h2>
-        <div class="pills" id="pills" role="tablist"></div>
-        <p class="job-text" id="jobText"></p>
-        <a class="btn btn-soft" href="#contact">Ask me about it</a>
-      </div>
-      <div class="phone reveal" aria-hidden="true">
-        <div class="phone-notch"></div>
-        <div class="phone-screen" id="phoneScreen"></div>
-      </div>
-    </section>
-
-    <!-- Stack -->
-    <section class="wrap section" id="stack">
-      <h2 class="h2 center reveal">What I build with</h2>
-      <div class="stack" id="stackCards"></div>
-      <div class="stack-bar reveal">
-        <span class="spin" aria-hidden="true">↻</span>
-        <span>Want to see the code? <span class="muted">Most projects live in one workspace.</span></span>
-        <a class="btn btn-line" href="https://github.com/" target="_blank" rel="noopener">Open GitHub</a>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="wrap section faq" id="faq">
-      <h2 class="h2 reveal">FAQs</h2>
-      <div class="faq-list" id="faqList"></div>
-    </section>
-
-    <!-- CTA -->
-    <section class="wrap cta" id="contact">
-      <h2 class="h2 reveal">Let’s build something</h2>
-      <p class="reveal">Have a job you do by hand every week? Tell me about it.</p>
-      <div class="hero-cta reveal">
-        <a class="btn btn-dark btn-lg" href="mailto:hello@example.com">Email me</a>
-        <a class="btn btn-soft btn-lg" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <svg class="outline" id="outline" viewBox="0 0 1000 420" aria-hidden="true">
-        <path class="draw" d="M80 420 C 80 160, 280 30, 500 30 C 720 30, 920 160, 920 420"/>
-        <path class="draw d2" d="M405 170 c -28 -6 -48 18 -40 50 l 22 80 c 8 30 40 40 58 22 c 14 -14 14 -34 6 -58 l -18 -62 c -6 -18 -16 -28 -28 -32 z"/>
-        <path class="draw d3" d="M590 150 c -26 -2 -42 22 -34 52 l 22 80 c 8 30 40 40 58 22 c 14 -14 14 -34 6 -58 l -18 -62 c -8 -22 -20 -32 -34 -34 z"/>
-      </svg>
-    </section>
-  </main>
-
-  <footer class="wrap footer">
-    <div class="foot-brand">
-      <a class="brand" href="#top"><span class="mascot mascot-sm" aria-hidden="true"><i></i><i></i></span>Phuong</a>
-      <p class="muted small">© 2026 Phuong</p>
-      <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
-    </div>
-    <div class="foot-cols">
-      <div><h4>Projects</h4><ul id="footProjects"></ul></div>
-      <div><h4>Elsewhere</h4><ul><li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li><li><a href="mailto:hello@example.com">Email</a></li><li><a href="#">X / Twitter</a></li></ul></div>
-      <div><h4>This site</h4><ul><li><a href="#stack">Stack</a></li><li><a href="#faq">FAQ</a></li><li><a href="#top">Back to top</a></li></ul></div>
-    </div>
-  </footer>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#top" class="footer-link">Home</a>
+        <a class="footer-link" data-email>Email</a>
+        <a class="footer-link" data-github target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <p class="footer-copyright" id="copyright"></p>
+    </footer>
+  </div>
 
 </body>
 </html>
