@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-CyTnc7JT.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-HkWti97x.css">
+  <script type="module" crossorigin src="./assets/index-DgoxYYe0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-7AD-alSa.css">
 </head>
 <body>
   <!-- Route layer. Gradients use userSpaceOnUse (coords set in main.js): with the default
@@ -73,7 +73,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#top" class="nav-link active">Home</a>
         <a href="#projects" class="nav-link">Work</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="nav-link" data-contact>Contact</a>
       </nav>
     </header>
 
@@ -158,16 +158,38 @@
     <footer class="footer" id="contact">
       <div class="footer-connect-row">
         <span class="footer-diamond-slot" id="footerDiamondSlot" aria-hidden="true"></span>
-        <a class="footer-connect-label" id="footerConnectLabel" data-email>Let’s Connect</a>
+        <a class="footer-connect-label" id="footerConnectLabel" data-email data-contact>Let’s Connect</a>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="#top" class="footer-link">Home</a>
-        <a class="footer-link" data-email>Email</a>
+        <a class="footer-link" data-email data-contact>Email</a>
         <a class="footer-link" data-github target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
-      <p class="footer-copyright" id="copyright"></p>
+      <div class="footer-bottom">
+        <a class="footer-email" data-email data-email-text></a>
+        <p class="footer-copyright" id="copyright"></p>
+      </div>
     </footer>
   </div>
+
+  <!-- Contact form. Links with data-contact open it; without JS they stay plain mailto links. -->
+  <dialog class="modal" id="contactModal" aria-labelledby="contactTitle">
+    <form class="modal-card" id="contactForm" novalidate>
+      <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      <h2 class="modal-title" id="contactTitle">Let’s talk</h2>
+      <p class="modal-sub">Tell me about the project or role. It goes straight to my inbox.</p>
+      <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="100"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label class="field"><span>Message</span><textarea name="message" rows="5" required minlength="10" maxlength="5000"></textarea></label>
+      <!-- Honeypot: hidden from people, bots fill it in. -->
+      <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      <div class="modal-actions">
+        <a class="modal-alt" data-email data-email-text></a>
+        <button type="submit" class="btn-send" id="sendBtn">Send message</button>
+      </div>
+    </form>
+  </dialog>
 
 </body>
 </html>
